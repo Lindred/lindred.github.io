@@ -82,19 +82,19 @@
         }
         .nav-links a:hover { color: rgba(217,207,194,0.95); }
 
-        /* HERO — photo fills full viewport height */
+        /* HERO */
         .hero {
-            position: relative;
-            height: 100vh;
+            min-height: 100vh;
+            padding: 100px 40px 40px;
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
+            gap: 80px;
         }
 
         .hero-art {
             position: relative; z-index: 2;
-            height: 90vh;
+            height: 80vh;
             width: auto;
             display: block;
             animation: slowFloat 8s ease-in-out infinite;
@@ -153,34 +153,27 @@
         }
         .contact-link:hover { opacity: 1; }
 
-        .release-announce {
-            text-align: center;
-            padding: 100px 40px 0;
-            font-family: 'Cormorant Garamond', serif;
-        }
-        .release-announce a {
-            display: inline-block;
-            font-size: 20px;
-            font-style: italic;
-            letter-spacing: 3px;
-            color: var(--parchment);
-            text-decoration: none;
-            padding: 14px 28px;
-            border: 1px solid rgba(217,207,194,0.2);
-            transition: all 0.4s;
-        }
-        .release-announce a:hover {
-            border-color: rgba(217,207,194,0.6);
-            background: rgba(217,207,194,0.03);
-        }
-        .release-announce .label {
+        .release { text-align: center; }
+        .release .label {
             display: block;
-            font-size: 11px;
-            letter-spacing: 5px;
-            color: var(--dim);
-            margin-bottom: 20px;
-            text-transform: uppercase;
-            font-style: normal;
+            font-size: 14px;
+            letter-spacing: 3px;
+            color: rgba(217,207,194,0.6);
+            margin-bottom: 8px;
+        }
+        .release .title {
+            font-weight: 300;
+            font-size: 36px;
+            letter-spacing: 3px;
+            margin-bottom: 24px;
+        }
+        .release iframe {
+            border: 0;
+            display: block;
+            width: 350px;
+            height: 470px;
+            max-width: 100%;
+            margin: 0 auto;
         }
 
         /* LISTEN */
@@ -284,7 +277,9 @@
             nav { padding: 20px 24px; justify-content: center; flex-wrap: wrap; gap: 16px; }
             .nav-links { gap: 24px; justify-content: center; }
             .nav-links a { font-size: 16px; }
-            .hero-art { height: 80vh; }
+            .hero { flex-direction: column; gap: 32px; padding: 80px 24px 40px; }
+            .hero-art { height: 50vh; }
+            .release { scroll-margin-top: 80px; }
             .hero-art img { filter: brightness(0.95) contrast(1.03); }
             .inscription { padding: 40px 24px 80px; }
             .inscription h1 { font-size: 38px; }
@@ -312,13 +307,12 @@
     <a href="https://obsidianamirror.bandcamp.com/album/holy-femme" target="_blank" rel="noopener noreferrer" class="hero-art" aria-label="Holy Femme on Bandcamp">
         <img src="img/holyfemme.jpg" alt="Holy Femme album cover by Lindred">
     </a>
+    <div class="release" id="listen">
+        <span class="label">New release</span>
+        <h2 class="title">Holy Femme</h2>
+        <iframe title="Listen to Holy Femme by Lindred" src="https://bandcamp.com/EmbeddedPlayer/album=2007716500/size=large/bgcol=050404/linkcol=d9cfc2/tracklist=false/transparent=true/" seamless><a href="https://obsidianamirror.bandcamp.com/album/holy-femme">Holy Femme by Lindred</a></iframe>
+    </div>
 </section>
-
-<!-- RELEASE -->
-<div class="release-announce">
-    <span class="label">New Release</span>
-    <a href="https://obsidianamirror.bandcamp.com/album/holy-femme" target="_blank" rel="noopener noreferrer">Holy Femme — out now ↗</a>
-</div>
 
 <!-- NAME + BIO -->
 <section class="inscription">
@@ -329,13 +323,10 @@
 </section>
 
 <!-- LISTEN -->
-<section class="listen" id="listen">
+<section class="listen">
     <div class="listen-inner">
         <div class="player-vessel" style="height:140px; padding:0; overflow:hidden;">
             <iframe width="100%" height="140" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/terenor-records/lindred-memo-ry&color=%23c8a96e&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false"></iframe>
-        </div>
-        <div class="player-vessel" style="height:120px; margin-top:2px; padding:0; overflow:hidden;">
-            <iframe style="border: 0; width: 100%; height: 120px;" src="https://bandcamp.com/EmbeddedPlayer/album=2007716500/size=large/bgcol=050404/linkcol=d9cfc2/artwork=small/transparent=true/" seamless><a href="https://obsidianamirror.bandcamp.com/album/holy-femme">Holy Femme by Lindred</a></iframe>
         </div>
     </div>
 </section>
