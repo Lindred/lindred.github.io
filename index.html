@@ -42,9 +42,6 @@
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         html { scroll-behavior: smooth; }
@@ -60,7 +57,7 @@
         body {
             background: var(--void);
             color: var(--parchment);
-            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-family: Arial, Helvetica, sans-serif;
             font-weight: 300;
             overflow-x: hidden;
         }
@@ -76,8 +73,8 @@
 
         .nav-links { display: flex; gap: 56px; list-style: none; }
         .nav-links a {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 20px; letter-spacing: 2px; font-weight: 400;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 15px; font-weight: 400;
             color: rgba(217,207,194,0.5); text-decoration: none; transition: color 0.5s;
         }
         .nav-links a:hover { color: rgba(217,207,194,0.95); }
@@ -97,7 +94,7 @@
         }
 
         .inscription h1 {
-            font-family: 'Cormorant Garamond', serif;
+            font-family: Arial, Helvetica, sans-serif;
             font-weight: 300;
             font-size: 56px;
             letter-spacing: 8px;
@@ -114,9 +111,9 @@
         }
         .coda-mark img { display: inline-block; width: 120px; height: auto; opacity: 0.3; }
         .bio-text {
-            max-width: 560px; margin: 0 auto 56px;
-            font-size: clamp(16px, 1.6vw, 20px);
-            font-weight: 300; line-height: 1.8; color: var(--parchment);
+            max-width: 400px; margin: 0 auto 56px;
+            font-size: 15px;
+            font-weight: 400; line-height: 1.6; color: var(--parchment);
         }
 
         .bio-detail {
@@ -126,29 +123,26 @@
         }
 
         .contact-link {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 22px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 15px;
             color: var(--parchment); opacity: 0.6;
             text-decoration: none; transition: opacity 0.4s;
-            letter-spacing: 2px;
         }
         .contact-link:hover { opacity: 1; }
 
         .release { text-align: center; padding: 88px 24px 80px; }
         .release .title {
-            font-weight: 300;
-            font-size: 36px;
-            line-height: 1.3;
-            letter-spacing: 3px;
+            font-weight: 400;
+            font-size: 24px;
+            line-height: 1.5;
             margin-bottom: 24px;
         }
         .release .line {
             display: block;
-            font-size: 20px;
-            line-height: 1.6;
-            letter-spacing: 1px;
+            font-size: 15px;
+            line-height: 1.5;
         }
-        .release .stars { white-space: nowrap; letter-spacing: 0; }
+        .release .stars { white-space: nowrap; }
         .release iframe {
             border: 0;
             display: block;
@@ -226,14 +220,14 @@
         }
 
         .coda-links a {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 16px; font-weight: 400; letter-spacing: 1px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px; font-weight: 400;
             color: var(--dim); text-decoration: none; transition: color 0.4s;
         }
         .coda-links a:hover { color: var(--parchment); }
 
         .coda-mark {
-            font-family: 'Cormorant Garamond', serif;
+            font-family: Arial, Helvetica, sans-serif;
             font-size: 12px; letter-spacing: 4px;
             color: rgba(255,255,255,0.1);
         }
@@ -241,7 +235,6 @@
         @media (max-width: 768px) {
             nav { padding: 20px 24px; justify-content: center; flex-wrap: wrap; gap: 16px; }
             .nav-links { gap: 24px; justify-content: center; }
-            .nav-links a { font-size: 16px; }
             .release { padding: 90px 24px 56px; }
             .inscription { padding: 40px 24px 80px; }
             .inscription h1 { font-size: 38px; }
