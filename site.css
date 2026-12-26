@@ -24,9 +24,11 @@ footer { padding: 0 24px 48px; }
 .home iframe {
     /* Bandcamp's player is square artwork plus 120px of controls */
     --art: min(var(--col), 100vw - 48px);
-    display: block; border: 0; margin: 24px auto var(--gap);
+    display: block; border: 0; margin: 24px auto;
     width: var(--art); height: calc(var(--art) + 120px);
 }
+.album { display: block; font-size: 36px; line-height: 1.4; }
+.cover { width: 100%; margin-bottom: var(--gap); }
 .stars { white-space: nowrap; }
 .logo { width: 300px; margin: 0 auto var(--gap); }
 .home p + p { margin-top: 24px; }
