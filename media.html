@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media | Lindred - Experimental Musician</title>
+    <meta name="description" content="Photos of Lindred — experimental electronic musician based in Los Angeles and Berlin.">
+    <link rel="canonical" href="https://lindred.com/media.html">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Media | Lindred">
+    <meta property="og:site_name" content="Lindred">
+    <meta property="og:url" content="https://lindred.com/media.html">
+    <meta property="og:type" content="website">
+    <meta property="og:description" content="Photos of Lindred — experimental electronic musician based in Los Angeles and Berlin.">
+    <meta property="og:image" content="https://lindred.com/img/websitepola_1.jpg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Media | Lindred">
+    <meta name="twitter:description" content="Photos of Lindred — experimental electronic musician based in Los Angeles and Berlin.">
+    <meta name="twitter:image" content="https://lindred.com/img/websitepola_1.jpg">
+
+    <!-- Schema.org structured data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "MusicGroup",
+        "name": "Lindred",
+        "description": "Experimental electronic musician based in Los Angeles and Berlin.",
+        "url": "https://lindred.com",
+        "image": "https://lindred.com/img/websitepola_1.jpg",
+        "genre": ["Experimental", "Electronic", "Ambient", "Drone"],
+        "sameAs": [
+            "https://www.instagram.com/lindred_/",
+            "https://www.youtube.com/channel/UCceQoN2roOrca73s3YyV-zQ",
+            "https://soundcloud.com/lindred",
+            "https://lindred.bandcamp.com/"
+        ]
+    }
+    </script>
+    <link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<nav>
+    <a href="/">Listen</a>
+    <a href="media.html" class="active">Media</a>
+    <a href="performances.html">Performances</a>
+    <a href="mailto:lindredsound@gmail.com">Contact</a>
+</nav>
+
+<main>
+    <h1 hidden>Media</h1>
+    <ul class="photos">
+        <li><button type="button"><img src="img/holyfemme-forest.jpg" width="2000" height="1333" alt="Lindred on hands and knees among fallen branches in a dark forest, wearing pearls and sheer sleeves"></button></li>
+        <li><button type="button"><img src="img/photo1.jpg" width="675" height="900" alt="Lindred portrait in red light, blurred motion"></button></li>
+        <li><button type="button"><img src="img/photo2.jpg" width="675" height="900" alt="Lindred portrait with silver claw rings and red lips in blue light" loading="lazy"></button></li>
+        <li><button type="button"><img src="img/photo3.jpg" width="599" height="900" alt="Lindred performing live with microphone and modular synth surrounded by candles" loading="lazy"></button></li>
+        <li><button type="button"><img src="img/photo4.jpg" width="675" height="900" alt="Lindred in pink dress and platform boots beside a green pond" loading="lazy"></button></li>
+        <li><button type="button"><img src="img/photo5.jpg" width="600" height="900" alt="Lindred double-exposure portrait in forest, black and white" loading="lazy"></button></li>
+        <li><button type="button"><img src="img/photo6.jpg" width="600" height="900" alt="Lindred black and white portrait with hoop earrings and crystal makeup" loading="lazy"></button></li>
+        <li><button type="button"><img src="img/photo7.jpg" width="737" height="900" alt="Lindred standing on rooftop in black coat with red and black hair" loading="lazy"></button></li>
+        <li><button type="button"><img src="img/photo8.jpg" width="621" height="900" alt="Lindred draped in sequined gold fabric outdoors at night" loading="lazy"></button></li>
+        <li><button type="button"><img src="img/photo9.jpg" width="900" height="600" alt="Lindred performing live on stage with modular synth and microphone" loading="lazy"></button></li>
+        <li><button type="button"><img src="img/photo10.jpg" width="900" height="885" alt="Lindred performing in installation space with purple and pink lighting" loading="lazy"></button></li>
+    </ul>
+</main>
+
+<footer>
+    <ul>
+        <li><a href="https://www.instagram.com/lindred_/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="https://www.youtube.com/channel/UCceQoN2roOrca73s3YyV-zQ" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+        <li><a href="https://soundcloud.com/lindred" target="_blank" rel="noopener noreferrer">SoundCloud</a></li>
+        <li><a href="https://lindred.bandcamp.com/" target="_blank" rel="noopener noreferrer">Bandcamp</a></li>
+    </ul>
+</footer>
+
+<div class="lightbox" id="lightbox"><img src="" alt=""></div>
+
+<script>
+    const box = document.getElementById('lightbox'), big = box.querySelector('img');
+    document.querySelectorAll('.photos button').forEach(b => b.addEventListener('click', () => {
+        const img = b.querySelector('img');
+        big.src = img.src; big.alt = img.alt;
+        box.classList.add('active');
+    }));
+    box.addEventListener('click', () => box.classList.remove('active'));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') box.classList.remove('active'); });
+</script>
+
+</body>
+</html>
