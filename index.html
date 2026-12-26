@@ -82,58 +82,37 @@
         }
         .nav-links a:hover { color: rgba(217,207,194,0.95); }
 
-        /* HERO — photo fills full viewport height */
+        /* HERO */
         .hero {
-            position: relative;
-            height: 100vh;
+            min-height: 100vh;
+            padding: 100px 40px 40px;
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
+            gap: 80px;
         }
 
-        .hero::before {
-            content: '';
-            position: absolute; top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            width: 60vw; height: 80vh;
-            background: radial-gradient(ellipse, rgba(107,18,18,0.2) 0%, transparent 70%);
-            pointer-events: none;
-        }
-
-        .polaroid-frame {
+        .hero-art {
             position: relative; z-index: 2;
-            height: 92vh;
+            height: 80vh;
             width: auto;
+            display: block;
             animation: slowFloat 8s ease-in-out infinite;
+            transition: transform 0.4s ease;
         }
 
-        .polaroid-frame img {
+        .hero-art img {
             height: 100%;
             width: auto;
             display: block;
-            filter: brightness(0.72) contrast(1.06) saturate(0.88);
+            filter: brightness(0.92) contrast(1.05);
         }
 
-        .polaroid-frame::after {
-            content: '';
-            position: absolute;
-            bottom: -32px; left: 15%; right: 15%;
-            height: 32px;
-            background: radial-gradient(ellipse, rgba(107,18,18,0.25) 0%, transparent 70%);
-            filter: blur(6px);
-            animation: flicker 5s ease-in-out infinite;
-        }
+        .hero-art:hover { transform: scale(1.02); }
 
         @keyframes slowFloat {
             0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-8px); }
-        }
-
-        @keyframes flicker {
-            0%, 100% { opacity: 0.5; transform: scaleX(1); }
-            40% { opacity: 0.8; transform: scaleX(1.06); }
-            70% { opacity: 0.4; transform: scaleX(0.94); }
+            50% { transform: translateY(-6px); }
         }
 
         /* NAME + BIO */
@@ -173,6 +152,29 @@
             letter-spacing: 2px;
         }
         .contact-link:hover { opacity: 1; }
+
+        .release { text-align: center; }
+        .release .label {
+            display: block;
+            font-size: 14px;
+            letter-spacing: 3px;
+            color: rgba(217,207,194,0.6);
+            margin-bottom: 8px;
+        }
+        .release .title {
+            font-weight: 300;
+            font-size: 36px;
+            letter-spacing: 3px;
+            margin-bottom: 24px;
+        }
+        .release iframe {
+            border: 0;
+            display: block;
+            width: 350px;
+            height: 470px;
+            max-width: 100%;
+            margin: 0 auto;
+        }
 
         /* LISTEN */
         .listen {
@@ -275,8 +277,10 @@
             nav { padding: 20px 24px; justify-content: center; flex-wrap: wrap; gap: 16px; }
             .nav-links { gap: 24px; justify-content: center; }
             .nav-links a { font-size: 16px; }
-            .polaroid-frame { height: 85vh; }
-            .polaroid-frame img { filter: brightness(0.88) contrast(1.04) saturate(0.9); }
+            .hero { flex-direction: column; gap: 32px; padding: 80px 24px 40px; }
+            .hero-art { height: 50vh; }
+            .release { scroll-margin-top: 80px; }
+            .hero-art img { filter: brightness(0.95) contrast(1.03); }
             .inscription { padding: 40px 24px 80px; }
             .inscription h1 { font-size: 38px; }
             .listen, .visual, .coda { padding-left: 24px; padding-right: 24px; }
@@ -298,10 +302,15 @@
     </ul>
 </nav>
 
-<!-- HERO — full viewport polaroid -->
+<!-- HERO — Holy Femme album art -->
 <section class="hero">
-    <div class="polaroid-frame">
-        <img src="img/websitepola_1.jpg" alt="Lindred">
+    <a href="https://obsidianamirror.bandcamp.com/album/holy-femme" target="_blank" rel="noopener noreferrer" class="hero-art" aria-label="Holy Femme on Bandcamp">
+        <img src="img/holyfemme.jpg" alt="Holy Femme album cover by Lindred">
+    </a>
+    <div class="release" id="listen">
+        <span class="label">New release</span>
+        <h2 class="title">Holy Femme</h2>
+        <iframe title="Listen to Holy Femme by Lindred" src="https://bandcamp.com/EmbeddedPlayer/album=2007716500/size=large/bgcol=050404/linkcol=d9cfc2/tracklist=false/transparent=true/" seamless><a href="https://obsidianamirror.bandcamp.com/album/holy-femme">Holy Femme by Lindred</a></iframe>
     </div>
 </section>
 
@@ -314,13 +323,10 @@
 </section>
 
 <!-- LISTEN -->
-<section class="listen" id="listen">
+<section class="listen">
     <div class="listen-inner">
         <div class="player-vessel" style="height:140px; padding:0; overflow:hidden;">
             <iframe width="100%" height="140" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/terenor-records/lindred-memo-ry&color=%23c8a96e&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false"></iframe>
-        </div>
-        <div class="player-vessel" style="height:110px; margin-top:2px; padding:0; overflow:hidden;">
-            <iframe style="border: 0; width: 100%; height: 110px;" src="https://bandcamp.com/EmbeddedPlayer/album=2461528460/size=large/bgcol=000000/linkcol=c8a96e/tracklist=false/artwork=small/track=2664453866/transparent=true/" seamless></iframe>
         </div>
     </div>
 </section>
