@@ -28,7 +28,12 @@ footer { padding: 0 24px 48px; }
     width: var(--art); height: calc(var(--art) + 120px);
 }
 .album { display: block; font-size: 36px; line-height: 1.4; }
-.cover { width: 100%; margin-bottom: var(--gap); }
+.cover {
+    /* Wider than the column: edge to edge on phones, up to 1000px on computers */
+    --w: min(1000px, 100vw);
+    width: var(--w); max-width: none;
+    margin: 48px 0 var(--gap) calc(50% - var(--w) / 2);
+}
 .stars { white-space: nowrap; }
 .logo { width: 300px; margin: 0 auto var(--gap); }
 .home p + p { margin-top: 24px; }
